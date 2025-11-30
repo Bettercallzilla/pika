@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pika-account-creator
+    env: python
+    buildCommand: |
+      pip install -r requirements.txt
+      playwright install --with-deps firefox
+    startCommand: gunicorn app:app
+    envVars:
+      - key: TEMPMail_API_TOKEN
+        sync: false
